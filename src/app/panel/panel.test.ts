@@ -1,13 +1,13 @@
-import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { Component } from '@angular/core';
-import { By } from '@angular/platform-browser';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
+import { page } from 'vitest/browser';
 import { PanelComponent } from './panel';
 
 @Component({
   imports: [PanelComponent],
   template: `
-    <app-panel [title]="'Test Panel'" (iconClicked)="onIconClick()">
+    <app-panel title="Test Panel" (iconClicked)="onIconClick()">
       <p>Some content</p>
     </app-panel>
   `,
@@ -20,13 +20,14 @@ describe('PanelComponent', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let component: TestHostComponent;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [TestHostComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHostComponent);
     component = fixture.componentInstance;
+    await fixture.whenStable();
   });
 
   it('should create the component', () => {
@@ -34,27 +35,21 @@ describe('PanelComponent', () => {
   });
 
   it('should display the title', () => {
-    fixture.detectChanges();
-    const panelElement = fixture.debugElement.query(By.css('app-panel'));
-    const titleElement = panelElement.query(By.css('h2'));
-    expect(titleElement.nativeElement.textContent).toBe('Test Panel');
+    const panelElement = page.getByRole('heading', { level: 2 });
+    expect(panelElement.query()?.textContent).toBe('Test Panel');
   });
 
-  it('should emit iconClicked event when the icon is clicked', () => {
-    fixture.detectChanges();
-
-    const panelElement = fixture.debugElement.query(By.css('app-panel'));
-    const iconButton = panelElement.query(By.css('button'));
-    iconButton.nativeElement.click();
+  it('should emit iconClicked event when the icon is clicked', async () => {
+    const iconButton = page.getByRole('button');
+    await iconButton.click();
 
     expect(component.onIconClick).toHaveBeenCalled();
   });
 
   it('should project content', () => {
-    fixture.detectChanges();
-
-    const panelElement = fixture.debugElement.query(By.css('app-panel'));
-    const contentElement = panelElement.query(By.css('.content p'));
-    expect(contentElement.nativeElement.textContent).toBe('Some content');
+    const contentElement = page.getByTestId('content-container');
+    const contentRendered = contentElement.getByText('Some content');
+    expect(contentRendered).toBeTruthy();
+    expect(contentRendered.query()?.textContent).toBe('Some content');
   });
 });

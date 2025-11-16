@@ -24,7 +24,10 @@
   "files": [],
   "references": [
     {
+      "path": "./tsconfig.spec.json"
+    },
+    {
       "path": "./tsconfig.app.json"
-    }
+    },
   ]
 }

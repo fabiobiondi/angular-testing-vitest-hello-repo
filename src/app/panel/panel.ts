@@ -15,7 +15,7 @@ import { ChangeDetectionStrategy, Component, output, input } from '@angular/core
           </svg>
         </button>
       </div>
-      <div class="content">
+      <div data-testid="content-container" class="content">
         <ng-content></ng-content>
       </div>
     </div>
