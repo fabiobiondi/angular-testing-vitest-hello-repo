@@ -84,7 +84,17 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
-            "buildTarget": "::development"
+            "buildTarget": "::development",
+            "browsers": [
+              "Chromium"
+            ],
+            "coverage": true,
+            "coverageReporters": [
+              "html",
+              "text-summary",
+              "lcovonly"
+            ],
+            "providersFile": "./src/providers-tests.ts"
           }
         },
         "serve": {
